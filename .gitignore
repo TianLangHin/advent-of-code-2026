@@ -1,2 +1,5 @@
 # Remove puzzle input for Advent of Code
 *-input.txt
+
+# Remove executables
+*.exe
