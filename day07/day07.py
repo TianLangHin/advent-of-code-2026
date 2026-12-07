@@ -57,7 +57,7 @@ def part2(lines: list[str], dest: str) -> tuple[int, int]:
     sol, residuals, rank, singular_values = np.linalg.lstsq(matrix, target)
     point = sol[var_to_index[dest], 0]
 
-    print(int(round(point.real, 0)), int(round(point.imag, 0)), sep=',')
+    return int(round(point.real, 0)), int(round(point.imag, 0))
 
 if __name__ == '__main__':
     lines = []
@@ -66,4 +66,5 @@ if __name__ == '__main__':
             lines.append(input())
     except EOFError:
         pass
-    part2(lines, 'X')
+    x, y = part2(lines, 'X')
+    print(x, y, sep=',')
