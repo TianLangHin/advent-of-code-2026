@@ -25,7 +25,7 @@ unsigned long long part1(Grid& grid) {
         std::pair {0, -1}
     };
 
-    int total = 0;
+    unsigned long long total = 0;
 
     for (auto& [start_row, start_col] : starts) {
         std::queue<std::tuple<int, int, unsigned long long>> q {};
