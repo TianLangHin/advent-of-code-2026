@@ -84,10 +84,6 @@ unsigned long long part2(Grid& grid) {
         std::pair {0, -1}
     };
 
-    auto manhattan_distance = [](std::pair<int, int> a, std::pair<int, int> b) {
-        return std::abs(a.first - b.first) + std::abs(a.second - b.second);
-    };
-
     std::vector<std::pair<int, int>> goals {};
     for (int row = 0; row < grid.size(); ++row) {
         for (int col = 0; col < grid[0].size(); ++col) {
