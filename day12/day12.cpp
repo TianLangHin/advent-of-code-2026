@@ -217,9 +217,7 @@ unsigned long long part1(std::unordered_map<char, RoomPair>& rooms) {
     for (int recursion_steps = 0; recursion_steps < 9; ++recursion_steps) {
         distances = expand_recursive(rooms, distances);
     }
-    std::cout << (distances['T'][0][3] - 1) << '\n';
-
-    return 0;
+    return distances['T'][0][3] - 1;
 }
 
 int main() {
