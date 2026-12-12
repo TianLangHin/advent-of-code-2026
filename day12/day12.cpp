@@ -113,11 +113,11 @@ std::unordered_map<char, DistanceMatrix> expand_recursive(
         std::array<std::vector<std::pair<int, int>>, 4> edge_nodes {};
         for (int i = 1; i < 2 * rows + 1; i += 2) {
             edge_nodes[0].push_back({i, 0});        // left edge
-            edge_nodes[3].push_back({i, 2 * rows}); // right edge
+            edge_nodes[3].push_back({i, 2 * cols}); // right edge
         }
         for (int i = 1; i < 2 * cols + 1; i += 2) {
             edge_nodes[1].push_back({0, i});        // up edge
-            edge_nodes[2].push_back({2 * cols, i}); // down edge
+            edge_nodes[2].push_back({2 * rows, i}); // down edge
         }
 
         // Contains: row move, col move,
