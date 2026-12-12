@@ -192,12 +192,12 @@ std::unordered_map<char, DistanceMatrix> expand_recursive(
                 }
             }
 
+            // Important topological assumption: the best path through a sub-module
+            // is always through the exact midpoint on every edge.
             for (int target_direction = 0; target_direction < 4; ++target_direction) {
-                unsigned long long min_dist_to_target = max_int;
-                for (auto& [row, col] : edge_nodes[target_direction]) {
-                    min_dist_to_target = std::min(min_dist_to_target, dist[row][col]);
-                }
-                ans[direction][target_direction] = min_dist_to_target;
+                int length = edge_nodes[target_direction].size();
+                auto [row, col] = edge_nodes[target_direction][length / 2];
+                ans[direction][target_direction] = dist[row][col];
             }
         }
 
